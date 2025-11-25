@@ -1,0 +1,67 @@
+﻿@model UniversityManagement.Models.StudentSearchViewModel
+
+@{
+    ViewBag.Title = "Advanced Student Search";
+}
+
+<h2>Advanced Student Search</h2>
+
+@using (Html.BeginForm())
+{
+    <div class="form-horizontal">
+        <div class="form-group">
+            @Html.LabelFor(model => model.NameSearch, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.NameSearch, new { @class = "form-control" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.AddressSearch, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.AddressSearch, new { @class = "form-control" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.SelectedCampusId, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.SelectedCampusId, Model.CampusList, "All Campuses", new { @class = "form-control" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Search" class="btn btn-primary" />
+                @Html.ActionLink("Clear", "AdvancedSearch", null, new { @class = "btn btn-default" })
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Display search results -->
+@if (Model.Students != null && Model.Students.Any())
+{
+    <h3>Search Results (@Model.Students.Count records found)</h3>
+    <table class="table">
+        <tr>
+            <th>Name</th>
+            <th>Address</th>
+            <th>Campus</th>
+        </tr>
+        @foreach (var student in Model.Students)
+        {
+            <tr>
+                <td>@student.Name</td>
+                <td>@student.Address</td>
+                <td>@student.Campus.Name</td>
+            </tr>
+        }
+    </table>
+}
+else if (Model.Students != null)
+{
+    <div class="alert alert-info">
+        No matching student records found.
+    </div>
+}
